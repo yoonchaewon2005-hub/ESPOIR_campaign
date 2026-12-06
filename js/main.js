@@ -34,22 +34,34 @@
     if (e.isIntersecting) { closing.preload = 'auto'; closing.currentTime = 0; closing.play().catch(() => {}); }
   }, { threshold: 0.5 }).observe(closing);
 
-  /* Brand Strategy: swap image every 1.5s while visible */
-  const slides = $$('.strategy__slides img');
+  /* Brand Strategy: every 1.5s the next image grows in place, the others shrink */
+  const reel = $$('.strategy__reel li');
   let index = 0, timer = null;
   const next = () => {
-    slides[index].classList.remove('is-active');
-    index = (index + 1) % slides.length;
-    slides[index].classList.add('is-active');
+    reel[index].classList.remove('is-active');
+    index = (index + 1) % reel.length;
+    reel[index].classList.add('is-active');
   };
   new IntersectionObserver(([e]) => {
     clearInterval(timer);
     if (e.isIntersecting) timer = setInterval(next, 1500);
-  }, { threshold: 0.2 }).observe($('.strategy__slides'));
+  }, { threshold: 0.2 }).observe($('.strategy__reel'));
+
+  /* Color palette: click to copy the HEX code */
+  const toast = $('.palette__toast');
+  let toastTimer;
+  $$('.swatch').forEach((sw) => sw.addEventListener('click', async () => {
+    const hex = sw.dataset.copy;
+    try { await navigator.clipboard.writeText(hex); toast.textContent = `${hex} copied`; }
+    catch { toast.textContent = hex; }
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-on'), 1600);
+  }));
 
   /* Top button: appears after the hero, matches the background under it */
   const totop = $('.totop');
-  const lightBlocks = $$('.hero, .strategy, .closing');
+  const lightBlocks = $$('.hero, .strategy, .closing, .ft');
   const onScroll = () => {
     totop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
     const y = totop.getBoundingClientRect().top + totop.offsetHeight / 2;
@@ -59,9 +71,13 @@
     }));
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  // the footer has its own "Back to top", so the circle steps aside there
+  new IntersectionObserver(([e]) => totop.classList.toggle('is-off', e.isIntersecting)).observe($('.ft__meta'));
   onScroll();
-  totop.addEventListener('click', () => {
+  const toTop = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-  });
+  };
+  totop.addEventListener('click', toTop);
+  $('.ft__top').addEventListener('click', toTop);
 })();

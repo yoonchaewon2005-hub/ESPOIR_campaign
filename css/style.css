@@ -62,7 +62,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 761px) { .caption { white-space: nowrap; } }
 
 .media { overflow: hidden; }
-.media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.media:hover img, .media:hover video { transform: scale(1.03); }
+.social__feed { overflow: hidden; }
+.social__feed img { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.social__feed:hover img { transform: scale(1.02); }
 
 .sec-hd, .sub-hd {
   display: flex; justify-content: space-between; align-items: flex-start;
@@ -100,7 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    ========================================================== */
 .strategy {
   display: grid;
-  grid-template-columns: calc(398 * var(--u)) calc(699 * var(--u)) calc(553 * var(--u));
+  grid-template-columns: calc(398 * var(--u)) calc(1282 * var(--u));
   justify-content: space-between;
   padding: calc(144 * var(--u)) var(--pad) calc(143 * var(--u));
   background: var(--pale);
@@ -117,21 +121,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin-top: calc(27 * var(--u));
   font-size: max(12px, calc(15 * var(--u))); line-height: 1.5; color: var(--brown);
 }
-.strategy__slides { position: relative; aspect-ratio: 699 / 902; overflow: hidden; }
-.strategy__slides img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover;
-  visibility: hidden;
+
+/* reel: the active image grows in its own place, the rest shrink (Plus X essenherb) */
+.strategy__reel {
+  --small: calc(115 * var(--u));
+  --big: calc(699 * var(--u));
+  --gap: calc(30 * var(--u));
+  display: flex; align-items: flex-start; gap: var(--gap);
+  height: calc(902 * var(--u));
 }
-.strategy__slides img.is-active { visibility: visible; }
-.strategy__moods {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: calc(30 * var(--u));
-  align-self: start;
-  margin-top: calc(-1 * var(--u));
+.strategy__reel li {
+  flex: 0 0 auto;
+  width: var(--small);
+  aspect-ratio: 699 / 902;
+  overflow: hidden;
+  transition: width .9s cubic-bezier(.76, 0, .24, 1);
 }
-.strategy__moods li { aspect-ratio: 115 / 151; overflow: hidden; }
-.strategy__moods img { width: 100%; height: 100%; object-fit: cover; }
+.strategy__reel li.is-active { width: var(--big); }
+.strategy__reel img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ==========================================================
    Campaign Concept
@@ -195,21 +202,41 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .system .sub-hd .caption { margin-top: calc(18 * var(--u)); }
 
 .palette {
+  position: relative;
   display: grid;
   grid-template-columns: 1258fr 462fr;
   grid-template-rows: calc(248 * var(--u)) calc(348 * var(--u));
   margin: calc(39 * var(--u)) var(--pad) 0;
 }
 .swatch {
+  position: relative;
   display: flex; align-items: flex-start;
+  text-align: left; cursor: pointer;
   gap: calc(118 * var(--u));
   padding: calc(32 * var(--u)) 0 0 calc(58 * var(--u));
   overflow: hidden;
 }
 .swatch strong { font-weight: 700; font-size: max(15px, calc(30 * var(--u))); line-height: 1.5; white-space: nowrap; }
-.swatch p { display: flex; flex-direction: column; gap: calc(20 * var(--u)); font-size: max(11px, calc(22 * var(--u))); line-height: 1.5; }
+.swatch__spec { display: flex; flex-direction: column; gap: calc(20 * var(--u)); font-size: max(11px, calc(22 * var(--u))); line-height: 1.5; }
+.swatch::after {
+  content: "Click to copy";
+  position: absolute; left: calc(58 * var(--u)); bottom: calc(28 * var(--u));
+  font-family: var(--en); font-style: italic; font-size: 12px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .4s, transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.swatch:hover::after, .swatch:focus-visible::after { opacity: .7; transform: none; }
+.swatch strong, .swatch__spec { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.swatch:hover strong, .swatch:hover .swatch__spec { transform: translateX(8px); }
+.palette__toast {
+  position: absolute; right: 0; top: calc(100% + 14px);
+  font-family: var(--en); font-style: italic; font-size: 13px; color: var(--soft);
+  opacity: 0; transition: opacity .4s;
+}
+.palette__toast.is-on { opacity: 1; }
 .swatch--pale { background: var(--pale); color: var(--rose); }
 .swatch--soft { background: var(--soft); color: var(--rose); padding-left: calc(26 * var(--u)); }
+.swatch--soft::after { left: calc(26 * var(--u)); }
 .swatch--rose { grid-column: 1 / 3; background: var(--rose); color: #fff; gap: calc(92 * var(--u)); padding-top: calc(62 * var(--u)); }
 
 /* ==========================================================
@@ -254,6 +281,32 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .closing__video { width: 100%; height: calc(1080 * var(--u)); object-fit: cover; }
 
 /* ==========================================================
+   Footer
+   ========================================================== */
+.ft { background: #f6d5d2; color: var(--rose); overflow: hidden; }
+.ft__marquee { white-space: nowrap; padding: calc(40 * var(--u)) 0 calc(24 * var(--u)); }
+.ft__marquee p { display: inline-flex; animation: marquee 30s linear infinite; }
+.ft__marquee span {
+  font-family: var(--en); font-style: italic; font-weight: 700;
+  font-size: max(44px, calc(120 * var(--u))); line-height: 1.15;
+  padding-right: .8em;
+}
+.ft__marquee span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--rose); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.ft__meta {
+  display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px;
+  padding: 0 var(--pad) 40px;
+  font-family: var(--en); font-style: italic; font-weight: 600; font-size: 13px; line-height: 1.5;
+}
+.ft__meta p:nth-child(2) { font-family: var(--en), var(--ko); }
+.ft__top { align-self: end; position: relative; font-style: italic; font-weight: 600; font-size: 13px; }
+.ft__top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.ft__top:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ==========================================================
    Top button
    ========================================================== */
 .totop {
@@ -267,6 +320,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .totop.is-light { color: var(--rose); }
 .totop.is-visible { opacity: 1; visibility: visible; }
+.totop.is-visible.is-off { opacity: 0; visibility: hidden; }
 .totop:hover { background: var(--pale); border-color: var(--pale); color: var(--rose); }
 .totop.is-light:hover { background: var(--rose); border-color: var(--rose); color: var(--pale); }
 
@@ -290,11 +344,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .strategy__left { display: contents; }
   .strategy__logo { width: 130px; order: 0; }
   .strategy__left .label { order: 0; margin-top: -18px; }
-  .strategy__slides { order: 1; }
-  .strategy__moods { order: 2; gap: 8px; margin-top: 0; }
-  .strategy__copy { order: 3; margin-top: 0; }
+  .strategy__reel { order: 1; --gap: 6px; --small: calc((100vw - 40px) * .1); --big: calc(100vw - 40px - 4 * var(--small) - 4 * var(--gap)); height: auto; }
+  .strategy__copy { order: 2; margin-top: 0; }
   .strategy__text { font-size: 13px; margin-top: 10px; }
 
+  .ft__meta { grid-template-columns: 1fr; padding-bottom: 28px; }
   .concept, .visual, .package, .popup { padding-top: 72px; }
   .concept__media { grid-template-columns: 1fr; height: auto; margin-top: 16px; }
   .concept__media .media:first-child { aspect-ratio: 587 / 734; }
@@ -329,5 +383,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .fade { transition: none; }
+  .js .fade, .strategy__reel li { transition: none; }
+  .ft__marquee p { animation: none; }
 }

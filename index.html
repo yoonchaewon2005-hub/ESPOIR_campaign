@@ -40,18 +40,12 @@
         <p class="strategy__text">메이크업은 얼굴에만 머무르지 않습니다. 어깨부터 무릎까지, 익숙한 메이크업의 경계를 넘어 자신만의 아름다움을 표현하는 새로운 방식을 에스쁘아가 제안합니다.</p>
       </div>
     </div>
-    <figure class="strategy__slides fade" aria-label="에스쁘아 캠페인 이미지">
-      <img class="is-active" src="assets/img/strategy-products.webp" alt="에스쁘아 캠페인 제품" width="699" height="902">
-      <img src="assets/img/mood-1.webp" alt="" width="699" height="902">
-      <img src="assets/img/mood-2.webp" alt="" width="699" height="902">
-      <img src="assets/img/mood-3.webp" alt="" width="699" height="902">
-      <img src="assets/img/mood-4.webp" alt="" width="699" height="902">
-    </figure>
-    <ul class="strategy__moods fade">
-      <li><img src="assets/img/mood-1.webp" alt="" width="115" height="151"></li>
-      <li><img src="assets/img/mood-2.webp" alt="" width="115" height="151"></li>
-      <li><img src="assets/img/mood-3.webp" alt="" width="116" height="151"></li>
-      <li><img src="assets/img/mood-4.webp" alt="" width="116" height="151"></li>
+    <ul class="strategy__reel fade" aria-label="에스쁘아 캠페인 이미지">
+      <li class="is-active"><img src="assets/img/strategy-products.webp" alt="에스쁘아 캠페인 제품" width="1398" height="1804"></li>
+      <li><img src="assets/img/mood-1.webp" alt="" width="1376" height="1806"></li>
+      <li><img src="assets/img/mood-2.webp" alt="" width="1376" height="1806"></li>
+      <li><img src="assets/img/mood-3.webp" alt="" width="1388" height="1806"></li>
+      <li><img src="assets/img/mood-4.webp" alt="" width="1388" height="1806"></li>
     </ul>
   </section>
 
@@ -105,18 +99,19 @@
       <p class="caption">메인·서브 컬러 및 컬러 코드</p>
     </div>
     <div class="palette fade">
-      <div class="swatch swatch--pale">
+      <p class="palette__toast" role="status" aria-live="polite"></p>
+      <button class="swatch swatch--pale" type="button" data-copy="#FFEDED">
         <strong>Pale Pink</strong>
-        <p><span>Base Color</span><span>#FFEDED</span><span>255/237/237</span><span>0/7/7/0</span></p>
-      </div>
-      <div class="swatch swatch--soft">
+        <span class="swatch__spec"><span>Base Color</span><span>#FFEDED</span><span>255/237/237</span><span>0/7/7/0</span></span>
+      </button>
+      <button class="swatch swatch--soft" type="button" data-copy="#FFD4CE">
         <strong>Soft Pink</strong>
-        <p><span>Secondary Color</span><span>#FFD4CE</span><span>255/212/206</span><span>0/17/19/0</span></p>
-      </div>
-      <div class="swatch swatch--rose">
+        <span class="swatch__spec"><span>Secondary Color</span><span>#FFD4CE</span><span>255/212/206</span><span>0/17/19/0</span></span>
+      </button>
+      <button class="swatch swatch--rose" type="button" data-copy="#8C3F45">
         <strong>Deep Rose</strong>
-        <p><span>Primary Color</span><span>#8C3F45</span><span>140/63/69</span><span>0/55/51/45</span></p>
-      </div>
+        <span class="swatch__spec"><span>Primary Color</span><span>#8C3F45</span><span>140/63/69</span><span>0/55/51/45</span></span>
+      </button>
     </div>
   </section>
 
@@ -167,6 +162,17 @@
   <section class="closing">
     <video class="closing__video" src="assets/video/hero-logo.mp4" poster="assets/img/hero-final.jpg" muted playsinline preload="none"></video>
   </section>
+
+  <footer class="ft">
+    <div class="ft__marquee" aria-hidden="true">
+      <p><span>Shine your way. Be yourself.</span><span>Shine your way. Be yourself.</span><span>Shine your way. Be yourself.</span><span>Shine your way. Be yourself.</span></p>
+    </div>
+    <div class="ft__meta">
+      <p>espoir Brand Campaign<br>Shine your way. Be yourself.</p>
+      <p>Brand Campaign Design Project<br>Design by 윤채원, 2026</p>
+      <button class="ft__top" type="button">Back to top</button>
+    </div>
+  </footer>
 
 </main>
 
