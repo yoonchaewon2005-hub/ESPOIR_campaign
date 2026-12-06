@@ -68,6 +68,7 @@
     if (!sec || sec === currentSection) return;
     currentSection = sec;
     if (!idx.classList.contains('is-open')) header.dataset.theme = sec.dataset.theme || 'dark';
+    totop.dataset.theme = sec.dataset.theme || 'dark';
     const num = sec.dataset.num, name = sec.dataset.section;
     if (window.gsap && !reduce) {
       gsap.to([nowNum, nowName], {
@@ -86,6 +87,10 @@
     }
   };
 
+  /* ───────── Top button ───────── */
+  const totop = $('.totop');
+  totop.addEventListener('click', () => scrollToTarget(0));
+
   // hide header on scroll down, show on scroll up
   let lastY = window.scrollY;
   const progress = $('.hd__progress');
@@ -95,6 +100,7 @@
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     if (!idx.classList.contains('is-open')) header.classList.toggle('is-hidden', y > lastY && y > window.innerHeight * .6);
     lastY = y;
+    totop.classList.toggle('is-visible', y > window.innerHeight * .8 && !idx.classList.contains('is-open'));
     probe();
   };
   window.addEventListener('scroll', onScroll, { passive: true });

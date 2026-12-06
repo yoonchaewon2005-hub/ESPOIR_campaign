@@ -546,6 +546,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .closing__top:hover::after { transform: scaleX(1); transform-origin: left; }
 
 /* ==========================================================
+   Top button
+   ========================================================== */
+.totop {
+  position: fixed; right: var(--pad); bottom: 28px; z-index: 45;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  width: 58px; height: 58px;
+  border: 1px solid currentColor;
+  color: var(--pale);
+  font-family: var(--en); font-style: italic; font-weight: 600; font-size: 12px; letter-spacing: .02em;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .5s var(--ease), transform .6s var(--ease), visibility .5s, color .5s var(--ease), background-color .5s var(--ease);
+}
+.totop[data-theme="light"] { color: var(--rose); }
+.totop.is-visible { opacity: 1; visibility: visible; transform: none; }
+.totop svg { width: 14px; height: 14px; fill: currentColor; transition: transform .9s var(--ease); }
+.totop span { line-height: 1; }
+.totop:hover { background: var(--soft); color: var(--rose); border-color: var(--soft); }
+.totop:hover svg { transform: translateY(-3px) rotate(180deg); }
+.totop:active { transform: scale(.94); }
+
+/* ==========================================================
    Responsive
    ========================================================== */
 @media (max-width: 1100px) {
@@ -633,6 +654,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   .closing__stage { height: 70svh; }
   .closing__foot { grid-template-columns: 1fr; }
+  .totop { width: 48px; height: 48px; bottom: 18px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
