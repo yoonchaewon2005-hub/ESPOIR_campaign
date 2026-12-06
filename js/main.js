@@ -35,7 +35,7 @@
   }, { threshold: 0.5 }).observe(closing);
 
   /* Brand Strategy (Plus X essenherb):
-     the first image grows once, then every 1.5s the big frame steps one slot
+     the first image grows once, then every 2s the big frame steps one slot
      to the right and the images fade in; seen images line up on the left. */
   const reelBox = $('.strategy__reel');
   const reel = $$('li', reelBox);
@@ -56,12 +56,12 @@
     if (!e.isIntersecting) return;
     if (!started) {
       started = true;
-      if (reduce) { timer = setInterval(step, 1500); return; }
+      if (reduce) { timer = setInterval(step, 2000); return; }
       reelBox.classList.add('is-intro');
       requestAnimationFrame(() => requestAnimationFrame(() => reel[0].classList.add('is-active')));
-      setTimeout(() => { reelBox.classList.remove('is-intro'); timer = setInterval(step, 1500); }, 1100);
+      setTimeout(() => { reelBox.classList.remove('is-intro'); timer = setInterval(step, 2000); }, 1100);
     } else {
-      timer = setInterval(step, 1500);
+      timer = setInterval(step, 2000);
     }
   }, { threshold: 0.3 }).observe(reelBox);
 
