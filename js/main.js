@@ -34,18 +34,36 @@
     if (e.isIntersecting) { closing.preload = 'auto'; closing.currentTime = 0; closing.play().catch(() => {}); }
   }, { threshold: 0.5 }).observe(closing);
 
-  /* Brand Strategy: every 1.5s the next image grows in place, the others shrink */
-  const reel = $$('.strategy__reel li');
-  let index = 0, timer = null;
-  const next = () => {
-    reel[index].classList.remove('is-active');
+  /* Brand Strategy (Plus X essenherb):
+     the first image grows once, then every 1.5s the big frame steps one slot
+     to the right and the images fade in; seen images line up on the left. */
+  const reelBox = $('.strategy__reel');
+  const reel = $$('li', reelBox);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0, timer = null, started = false;
+  const swap = (el) => { el.classList.remove('is-swap'); void el.offsetWidth; el.classList.add('is-swap'); };
+  const step = () => {
+    const prev = reel[index];
     index = (index + 1) % reel.length;
-    reel[index].classList.add('is-active');
+    const cur = reel[index];
+    prev.classList.remove('is-active');
+    cur.classList.add('is-active');
+    swap(prev); swap(cur);
   };
+  if (!reduce) reel[0].classList.remove('is-active');
   new IntersectionObserver(([e]) => {
     clearInterval(timer);
-    if (e.isIntersecting) timer = setInterval(next, 1500);
-  }, { threshold: 0.2 }).observe($('.strategy__reel'));
+    if (!e.isIntersecting) return;
+    if (!started) {
+      started = true;
+      if (reduce) { timer = setInterval(step, 1500); return; }
+      reelBox.classList.add('is-intro');
+      requestAnimationFrame(() => requestAnimationFrame(() => reel[0].classList.add('is-active')));
+      setTimeout(() => { reelBox.classList.remove('is-intro'); timer = setInterval(step, 1500); }, 1100);
+    } else {
+      timer = setInterval(step, 1500);
+    }
+  }, { threshold: 0.3 }).observe(reelBox);
 
   /* Color palette: click to copy the HEX code */
   const toast = $('.palette__toast');

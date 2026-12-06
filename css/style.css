@@ -135,9 +135,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   width: var(--small);
   aspect-ratio: 699 / 902;
   overflow: hidden;
-  transition: width .9s cubic-bezier(.76, 0, .24, 1);
 }
 .strategy__reel li.is-active { width: var(--big); }
+/* first entrance only: the first image grows once */
+.strategy__reel.is-intro li { transition: width 1s cubic-bezier(.76, 0, .24, 1); }
+/* after that: the big frame steps one slot to the right, images fade in */
+.strategy__reel li.is-swap img { animation: reelFade .6s ease both; }
+@keyframes reelFade { from { opacity: 0; } to { opacity: 1; } }
 .strategy__reel img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ==========================================================
@@ -383,6 +387,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .fade, .strategy__reel li { transition: none; }
+  .js .fade, .strategy__reel li { transition: none !important; }
+  .strategy__reel li.is-swap img { animation: none; }
   .ft__marquee p { animation: none; }
 }
