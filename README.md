@@ -9,7 +9,7 @@ css/style.css       레이아웃 (1920px 피그마 프레임 기준, 반응형)
 js/main.js          인터랙션 (라이브러리 없음)
 assets/img/         이미지 (WebP)
 assets/video/       영상 (H.264 MP4)
-assets/fonts/       Relationship of Mélodrame (sizimon.id, 개인 사용 무료)
+assets/fonts/       Relationship of Mélodrame (sizimon.id, 개인 사용 무료), SUIT (SIL OFL 1.1)
 ```
 
 ## 인터랙션

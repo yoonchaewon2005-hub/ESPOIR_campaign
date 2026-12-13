@@ -26,7 +26,7 @@ body {
   color: var(--pale);
   font-family: var(--ko);
   line-height: 1.5;
-  word-break: keep-all;
+  word-break: normal; overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 img, video { display: block; max-width: 100%; }
@@ -35,6 +35,12 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 ::selection { background: var(--soft); color: var(--rose); }
+
+/* SUIT (sun-typeface, SIL Open Font License 1.1) — self-hosted */
+@font-face { font-family: "SUIT"; font-weight: 400; src: url(../assets/fonts/SUIT-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "SUIT"; font-weight: 500; src: url(../assets/fonts/SUIT-Medium.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "SUIT"; font-weight: 600; src: url(../assets/fonts/SUIT-SemiBold.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "SUIT"; font-weight: 700; src: url(../assets/fonts/SUIT-Bold.woff2) format("woff2"); font-display: swap; }
 
 /* Relationship of Mélodrame (sizimon.id, free for personal use) */
 @font-face {
@@ -69,11 +75,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 761px) { .caption { white-space: nowrap; } }
 
 .media { overflow: hidden; }
-.media img, .media video { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-.media:hover img, .media:hover video { transform: scale(1.03); }
-.social__feed { overflow: hidden; }
-.social__feed img { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-.social__feed:hover img { transform: scale(1.02); }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; }
 
 .sec-hd, .sub-hd {
   display: flex; justify-content: space-between; align-items: flex-start;
@@ -113,7 +115,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: grid;
   grid-template-columns: calc(398 * var(--u)) calc(1282 * var(--u));
   justify-content: space-between;
-  padding: calc(140 * var(--u)) var(--pad) calc(60 * var(--u));
+  padding: calc(140 * var(--u)) var(--pad) calc(63 * var(--u));
   background: var(--pale);
 }
 .strategy__left { display: flex; flex-direction: column; align-items: flex-start; }
@@ -294,7 +296,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .visual__row {
   display: grid; grid-template-columns: 768fr 476fr 477fr;
   align-items: start;
-  margin: calc(103 * var(--u)) var(--pad) 0;
+  margin: calc(105 * var(--u)) var(--pad) 0;
 }
 .visual__row .media:nth-child(1) { aspect-ratio: 768 / 635; }
 .visual__row .media:nth-child(2) { aspect-ratio: 476 / 632; }
@@ -304,7 +306,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    Design System
    ========================================================== */
 .system {
-  margin-top: calc(173 * var(--u));
+  margin-top: calc(174 * var(--u));
   padding: calc(126 * var(--u)) 0 0;
   background: #000;
 }
@@ -315,7 +317,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .system__duo .media { aspect-ratio: 861 / 648; }
 .system__intro { width: calc(1033 * var(--u)); margin: calc(102 * var(--u)) 0 0 calc(683 * var(--u)); }
-.system .sub-hd { margin-top: calc(110 * var(--u)); }
+.system .sub-hd { margin-top: calc(113 * var(--u)); }
 .system .sub-hd .caption { margin-top: calc(18 * var(--u)); }
 
 .palette {
@@ -383,7 +385,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .type-bottom {
   display: grid; grid-template-columns: calc(1137 * var(--u)) calc(553 * var(--u));
   justify-content: space-between; align-items: start;
-  margin: calc(100 * var(--u)) var(--pad) 0;
+  margin: calc(102 * var(--u)) var(--pad) 0;
 }
 
 /* 3. outline slogan: top line from the left, bottom line from the right */
@@ -431,7 +433,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ==========================================================
    Pop-up Store
    ========================================================== */
-.popup { padding-top: calc(129 * var(--u)); }
+.popup { padding-top: calc(131 * var(--u)); }
 .popup .sec-hd .caption { margin-top: calc(20 * var(--u)); }
 .popup__video { margin-top: calc(112 * var(--u)); aspect-ratio: 16 / 9; overflow: hidden; }
 .popup__video video { width: 100%; height: 100%; object-fit: cover; }
@@ -440,7 +442,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ==========================================================
    Instagram Feed
    ========================================================== */
-.social { padding: calc(144 * var(--u)) 0 calc(133 * var(--u)); }
+.social { padding: calc(146 * var(--u)) 0 calc(135 * var(--u)); }
 .social__grid {
   display: grid;
   grid-template-columns: calc(438 * var(--u)) calc(969 * var(--u)) 1fr;
