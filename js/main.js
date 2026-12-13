@@ -151,11 +151,24 @@
 
   /* Ending lettering is written once when it comes into view */
   const writes = $$('.write');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('write-ready');
   new IntersectionObserver(([e], obs) => {
     if (!e.isIntersecting) return;
     writes.forEach((w) => w.classList.add('is-written'));
     obs.disconnect();
   }, { threshold: 0.4 }).observe($('.st-end'));
+
+  /* Instagram Story: the active progress bar follows the video */
+  $$('video[data-story]').forEach((v) => {
+    const bar = v.closest('.story').querySelector('.story__bar--now');
+    let raf = 0;
+    const tick = () => {
+      if (v.duration) bar.style.setProperty('--prog', (v.currentTime / v.duration).toFixed(4));
+      raf = requestAnimationFrame(tick);
+    };
+    v.addEventListener('play', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
+    v.addEventListener('pause', () => cancelAnimationFrame(raf));
+  });
 
   /* Top button: appears after the hero, matches the background under it */
   const totop = $('.totop');

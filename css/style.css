@@ -528,21 +528,36 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stage .type-outline { margin: 0; aspect-ratio: auto; }
 .stage .glyphs { aspect-ratio: auto; height: 100%; }
 
-/* Instagram Story phones (transparent corners) */
-.stage > .story img { object-fit: contain; }
+/* Instagram Story phones: video screen (clipped, rounded) under the cut-out frame, story UI on top.
+   --p = one phone px in the 553px-wide Figma phone */
+.story { container-type: inline-size; aspect-ratio: 553 / 1145; }
+.story { --p: calc(100cqw / 553); }
+.stage > .story > .story__frame { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.story__screen { position: absolute; z-index: 1; overflow: hidden; background: #000; isolation: isolate; }
+.story__screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2) 0, rgba(0,0,0,0) 17.6%); pointer-events: none; }
+.story__ui { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.story__ui > * { position: absolute; }
+.story__bar { background: rgba(255, 255, 255, .35); border-radius: 99px; overflow: hidden; }
+.story__bar i { position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(var(--prog, 0)); }
+.story__bar--done i { transform: none; }
+.story__avatar { border-radius: 50%; }
+.story__name, .story__time { font-family: -apple-system, "SF Pro Text", "SF Pro", "Helvetica Neue", Arial, sans-serif; line-height: 1; white-space: nowrap; color: #fff; }
+.story__name { font-weight: 600; }
+.story__time { color: rgba(255, 255, 255, .8); }
 /* Ending lettering: written left → right like a pen stroke, line 1 then line 2 */
-.write img {
+.write-ready .write img {
   -webkit-mask-image: linear-gradient(90deg, #000 0 46%, transparent 54% 100%);
           mask-image: linear-gradient(90deg, #000 0 46%, transparent 54% 100%);
   -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: 100% 0; mask-position: 100% 0;
 }
-.write.is-written img {
+.write-ready .write.is-written img {
   -webkit-mask-position: 0 0; mask-position: 0 0;
   transition: -webkit-mask-position 2.4s cubic-bezier(.45, .05, .35, 1), mask-position 2.4s cubic-bezier(.45, .05, .35, 1);
 }
-.write--2.is-written img { transition-delay: 2.1s; }
+.write-ready .write--2.is-written img { transition-delay: 2.1s; }
 @media (prefers-reduced-motion: reduce) { .write img { -webkit-mask-image: none; mask-image: none; } }
 
 /* Ending credits */
