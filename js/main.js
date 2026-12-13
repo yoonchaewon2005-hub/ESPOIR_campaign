@@ -108,9 +108,54 @@
     typeScroll();
   }
 
+  /* Background cards: hover fades the overlay in place; on touch screens a tap toggles it */
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  $$('.bg-card').forEach((card) => card.addEventListener('click', () => {
+    if (canHover) return;
+    const on = card.classList.toggle('is-on');
+    card.setAttribute('aria-pressed', String(on));
+  }));
+
+  /* Competitor cards: once revealed (hover or tap) they stay revealed */
+  $$('.comp-card').forEach((card) => {
+    const reveal = () => { card.classList.add('is-on'); card.setAttribute('aria-pressed', 'true'); };
+    card.addEventListener('mouseenter', reveal);
+    card.addEventListener('click', reveal);
+    card.addEventListener('focus', reveal);
+  });
+
+  /* Brand Status: Strength rises, then Weakness, then Opportunity is typed (under 3s) */
+  const status = $('.status');
+  const typeTargets = $$('.status__item--o [data-type]');
+  const reducedStatus = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedStatus) typeTargets.forEach((el) => { el.firstElementChild.textContent = ''; });
+  const typeInto = (el, speed) => new Promise((done) => {
+    const span = el.firstElementChild;
+    const text = el.dataset.type;
+    let i = 0;
+    span.classList.add('is-typing');
+    const tick = () => {
+      span.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(tick, speed);
+      else { span.classList.remove('is-typing'); done(); }
+    };
+    tick();
+  });
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting) return;
+    obs.disconnect();
+    status.classList.add('is-in');
+    if (reducedStatus) return;
+    // Weakness finishes rising at ~2.1s; typing then takes ~2.8s in total
+    setTimeout(async () => {
+      await typeInto(typeTargets[0], 55);
+      await typeInto(typeTargets[1], 38);
+    }, 2100);
+  }, { threshold: 0.35 }).observe(status);
+
   /* Top button: appears after the hero, matches the background under it */
   const totop = $('.totop');
-  const lightBlocks = $$('.hero, .strategy, .closing, .ft');
+  const lightBlocks = $$('.hero, .strategy, .status, .closing, .ft');
   const onScroll = () => {
     totop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
     const y = totop.getBoundingClientRect().top + totop.offsetHeight / 2;
