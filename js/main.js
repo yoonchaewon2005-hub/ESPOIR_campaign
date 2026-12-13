@@ -149,6 +149,14 @@
     }, 2100);
   }, { threshold: 0.35 }).observe(status);
 
+  /* Ending lettering is written once when it comes into view */
+  const writes = $$('.write');
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting) return;
+    writes.forEach((w) => w.classList.add('is-written'));
+    obs.disconnect();
+  }, { threshold: 0.4 }).observe($('.st-end'));
+
   /* Top button: appears after the hero, matches the background under it */
   const totop = $('.totop');
   const lightBlocks = $$('.hero, .strategy, .status');

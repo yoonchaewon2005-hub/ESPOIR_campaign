@@ -530,6 +530,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Instagram Story phones (transparent corners) */
 .stage > .story img { object-fit: contain; }
+/* Ending lettering: written left → right like a pen stroke, line 1 then line 2 */
+.write img {
+  -webkit-mask-image: linear-gradient(90deg, #000 0 46%, transparent 54% 100%);
+          mask-image: linear-gradient(90deg, #000 0 46%, transparent 54% 100%);
+  -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+.write.is-written img {
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+  transition: -webkit-mask-position 2.4s cubic-bezier(.45, .05, .35, 1), mask-position 2.4s cubic-bezier(.45, .05, .35, 1);
+}
+.write--2.is-written img { transition-delay: 2.1s; }
+@media (prefers-reduced-motion: reduce) { .write img { -webkit-mask-image: none; mask-image: none; } }
+
 /* Ending credits */
 .end-credit { font-family: var(--en); font-size: max(14px, calc(28 * var(--u))); line-height: 1.6; color: #fff; white-space: nowrap; }
 .end-credit--c { text-align: center; }
