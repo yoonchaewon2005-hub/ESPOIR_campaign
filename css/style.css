@@ -487,6 +487,68 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .ft__top:hover::after { transform: scaleX(1); transform-origin: left; }
 
+
+/* ==========================================================
+   Stage sections: every element sits at its Figma coordinate
+   (x, y relative to the section top; 1 design px = var(--u))
+   ========================================================== */
+.stage { position: relative; height: calc(var(--sh) * var(--u)); overflow: hidden; }
+.stage > .at {
+  position: absolute; margin: 0;
+  left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+}
+.stage > .at[style*="--w"] { width: calc(var(--w) * var(--u)); }
+.stage > .at[style*="--h"] { height: calc(var(--h) * var(--u)); }
+.stage > .media img, .stage > .media video { width: 100%; height: 100%; object-fit: cover; }
+.stage > .at > img { width: 100%; height: 100%; object-fit: cover; }
+.stage .caption { white-space: nowrap; }
+.stage .block .body { margin-top: calc(27 * var(--u)); }
+.label--center { text-align: center; }
+.on-img { z-index: 2; }
+
+.st-system { background: #000; }
+.st-system .label, .st-system .caption { color: #fff; }
+
+/* Background */
+.bg-lead { font-size: max(14px, calc(23 * var(--u))); line-height: 1.6; color: var(--pale); }
+.stage .bg-cards, .stage .comp-cards { margin: 0; height: 100%; }
+.stage .bg-cards { grid-template-columns: 574fr 590fr 556fr; }
+.stage .bg-card, .stage .comp-card { aspect-ratio: auto; height: 100%; }
+
+/* Competitor */
+.comp-title { text-align: center; color: #fff; font-family: var(--en); font-weight: 400; font-size: max(22px, calc(40 * var(--u))); line-height: 1.5; }
+.comp-lead { text-align: center; color: #fff; font-size: max(14px, calc(23 * var(--u))); line-height: 1.5; }
+
+/* Palette inside a stage keeps its own grid but no outer margin */
+.stage .palette { margin: 0; height: 100%; }
+
+/* Typography */
+.stage .type-anatomy { margin: 0; aspect-ratio: auto; }
+.stage .type-logos { display: flex; flex-direction: column; gap: calc(13 * var(--u)); }
+.stage .type-outline { margin: 0; aspect-ratio: auto; }
+.stage .glyphs { aspect-ratio: auto; height: 100%; }
+
+/* ---------- Stage on phones: stack in source order ---------- */
+@media (max-width: 760px) {
+  .stage { height: auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .stage > .at { position: relative; left: auto; top: auto; width: auto !important; height: auto !important; }
+  .stage > .media img { height: auto; }
+  .stage > .media--bleed, .stage > .media--bleed-r, .stage > .type-anatomy { margin: 0 -20px; }
+  .stage .caption { white-space: normal; margin-top: -10px; }
+  .stage .block { margin-top: 20px; }
+  .on-img { order: -1; color: #fff; }
+  .st-visual .on-img { position: relative; }
+  .stage .bg-cards, .stage .comp-cards { height: auto; grid-template-columns: 1fr; row-gap: 8px; }
+  .stage .bg-card, .stage .comp-card { aspect-ratio: 4 / 5; height: auto; }
+  .stage .palette { height: auto; }
+  .stage .type-anatomy { aspect-ratio: 1920 / 789; }
+  .stage .type-anatomy .type-anatomy__ink img { height: 100%; }
+  .stage .type-logos { width: 140px !important; }
+  .stage .type-outline { aspect-ratio: 1137 / 379; }
+  .stage .glyphs { aspect-ratio: 553 / 488; }
+  .comp-lead br { display: none; }
+}
+
 /* ==========================================================
    Top button
    ========================================================== */
