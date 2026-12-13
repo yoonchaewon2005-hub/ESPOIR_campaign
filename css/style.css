@@ -528,6 +528,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stage .type-outline { margin: 0; aspect-ratio: auto; }
 .stage .glyphs { aspect-ratio: auto; height: 100%; }
 
+/* Instagram Story phones (transparent corners) */
+.stage > .story img { object-fit: contain; }
+/* Ending credits */
+.end-credit { font-family: var(--en); font-size: max(14px, calc(28 * var(--u))); line-height: 1.6; color: #fff; white-space: nowrap; }
+.end-credit--c { text-align: center; }
+.end-credit--r { text-align: right; }
+
 /* ---------- Stage on phones: stack in source order ---------- */
 @media (max-width: 760px) {
   .stage { height: auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 16px; }
@@ -547,6 +554,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .stage .type-outline { aspect-ratio: 1137 / 379; }
   .stage .glyphs { aspect-ratio: 553 / 488; }
   .comp-lead br { display: none; }
+  .st-story { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .st-story .label { width: 100% !important; }
+  .st-story > .story { width: calc(33.33% - 11px) !important; }
+  .st-end .end-credit { white-space: normal; text-align: center; margin-top: 0; }
 }
 
 /* ==========================================================

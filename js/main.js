@@ -29,10 +29,6 @@
   hero.play().catch(() => {});
 
   /* Closing: plays the logo motion again each time it comes into view */
-  const closing = $('.closing__video');
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { closing.preload = 'auto'; closing.currentTime = 0; closing.play().catch(() => {}); }
-  }, { threshold: 0.5 }).observe(closing);
 
   /* Brand Strategy (Plus X essenherb):
      the first image grows once, then every 2s the big frame steps one slot
@@ -155,7 +151,7 @@
 
   /* Top button: appears after the hero, matches the background under it */
   const totop = $('.totop');
-  const lightBlocks = $$('.hero, .strategy, .status, .closing, .ft');
+  const lightBlocks = $$('.hero, .strategy, .status');
   const onScroll = () => {
     totop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
     const y = totop.getBoundingClientRect().top + totop.offsetHeight / 2;
@@ -166,12 +162,10 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   // the footer has its own "Back to top", so the circle steps aside there
-  new IntersectionObserver(([e]) => totop.classList.toggle('is-off', e.isIntersecting)).observe($('.ft__meta'));
   onScroll();
   const toTop = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   };
   totop.addEventListener('click', toTop);
-  $('.ft__top').addEventListener('click', toTop);
 })();
