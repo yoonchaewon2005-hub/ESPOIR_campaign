@@ -528,6 +528,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stage .type-outline { margin: 0; aspect-ratio: auto; }
 .stage .glyphs { aspect-ratio: auto; height: 100%; }
 
+/* Tab bar: sits under the hero, then stays at the top while scrolling */
+.tabbar { position: sticky; top: calc(20 * var(--u)); height: 0; z-index: 40; }
+.tabbar__pill {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: calc(749 * var(--u)); height: calc(53 * var(--u));
+  border-radius: calc(30 * var(--u));
+  background: rgba(255, 237, 237, .5);
+  -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
+}
+.tabbar__pill a {
+  position: absolute; top: 50%; left: calc(50% + var(--l) * var(--u)); transform: translateY(-50%);
+  font-family: var(--en); font-size: max(13px, calc(23 * var(--u))); line-height: normal;
+  color: #523733; text-decoration: none; white-space: nowrap;
+  transition: color .3s ease;
+}
+.tabbar__pill a::before { content: ""; position: absolute; inset: -12px -10px; }
+.tabbar__pill a:hover, .tabbar__pill a.is-active { color: #8C3F45; }
+.stage[id] { scroll-margin-top: calc(73 * var(--u)); }
+
 /* Instagram Story phones: video screen (clipped, rounded) under the cut-out frame, story UI on top.
    --p = one phone px in the 553px-wide Figma phone */
 .story { container-type: inline-size; aspect-ratio: 553 / 1145; }
@@ -584,6 +603,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .stage .type-outline { aspect-ratio: 1137 / 379; }
   .stage .glyphs { aspect-ratio: 553 / 488; }
   .comp-lead br { display: none; }
+  .tabbar { top: 12px; }
+  .tabbar__pill { width: calc(100vw - 24px); height: 40px; border-radius: 22px; display: flex; justify-content: space-around; align-items: center; }
+  .tabbar__pill a { position: static; transform: none; font-size: 14px; }
   .st-story { flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .st-story .label { width: 100% !important; }
   .st-story > .story { width: calc(33.33% - 11px) !important; }

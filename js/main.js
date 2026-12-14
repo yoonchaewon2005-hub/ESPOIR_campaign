@@ -170,6 +170,16 @@
     v.addEventListener('pause', () => cancelAnimationFrame(raf));
   });
 
+  /* Tab bar: hover tints (CSS); a click keeps that tab tinted and scrolls to its section */
+  const tabs = $$('.tabbar a');
+  tabs.forEach((t) => t.addEventListener('click', (e) => {
+    e.preventDefault();
+    tabs.forEach((o) => o.classList.toggle('is-active', o === t));
+    const target = $(t.getAttribute('href'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }));
+
   /* Top button: appears after the hero, matches the background under it */
   const totop = $('.totop');
   const lightBlocks = $$('.hero, .strategy, .status');

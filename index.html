@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#8C3F45">
   <link rel="preload" href="assets/fonts/Melodrame.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/SUIT-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261214b">
+  <link rel="stylesheet" href="css/style.css?v=20261214c">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -20,6 +20,17 @@
   <section class="hero">
     <video class="hero__video" src="assets/video/hero-logo.mp4" poster="assets/img/poster-hero.jpg" muted playsinline autoplay preload="auto"></video>
   </section>
+
+  <!-- Tab bar -->
+  <nav class="tabbar" aria-label="섹션 이동">
+    <div class="tabbar__pill">
+      <a href="#overview" style="--l:-303.5">Overview</a>
+      <a href="#concept" style="--l:-158.5">Concept</a>
+      <a href="#identity" style="--l:-23.5">Identity</a>
+      <a href="#experience" style="--l:105.5">Experience</a>
+      <a href="#media" style="--l:261.5">Media</a>
+    </div>
+  </nav>
 
   <!-- About -->
   <section class="about">
@@ -48,7 +59,7 @@
   </section>
 
   <!-- Background -->
-  <section class="stage st-bg" style="--sh:1494">
+  <section class="stage st-bg" id="overview" style="--sh:1494">
     <h2 class="at label fade" style="--x:100;--y:199">Background</h2>
     <p class="at caption fade" style="--x:1493;--y:226">아름다움을 넘어, 나를 표현하는 메이크업</p>
     <p class="at bg-lead fade" style="--x:100;--y:343;--w:1137">에스쁘아는 전문적인 메이크업 기술을 바탕으로 자신만의 아름다움을 발견하고 표현하도록 돕는 브랜드입니다. 베이스 메이크업을 중심으로 구축된 브랜드 경쟁력을 넘어, 색과 질감을 활용한 자유로운 자기표현으로 브랜드 경험을 확장하고자 합니다.</p>
@@ -132,7 +143,7 @@
   </section>
 
   <!-- Campaign Concept -->
-  <section class="stage st-concept" style="--sh:1338">
+  <section class="stage st-concept" id="concept" style="--sh:1338">
     <h2 class="at label fade" style="--x:100;--y:94">Campaign Concept</h2>
     <figure class="at media fade" style="--x:100;--y:186;--w:587;--h:734"><img src="assets/img/concept-knees.webp" alt="무릎 위에 바른 핑크 글리터" width="587" height="734" loading="lazy"></figure>
     <figure class="at media fade" style="--x:687;--y:186;--w:1133;--h:734"><video src="assets/video/glitter-gel.mp4" poster="assets/img/poster-gel.jpg" muted loop playsinline preload="metadata" data-inview></video></figure>
@@ -144,7 +155,7 @@
   </section>
 
   <!-- Visual Identity -->
-  <section class="stage st-visual" style="--sh:2554">
+  <section class="stage st-visual" id="identity" style="--sh:2554">
     <figure class="at media media--bleed fade" style="--x:0;--y:0;--w:1920;--h:1280"><img src="assets/img/visual-main.webp" alt="글리터를 바른 두 모델이 소파에 등을 맞대고 웃는 캠페인 화보" width="1920" height="1280" loading="lazy"></figure>
     <h2 class="at label fade on-img" style="--x:100;--y:47">Visual Identity</h2>
     <div class="at block fade" style="--x:100;--y:1389;--w:1137">
@@ -213,7 +224,7 @@
   </section>
 
   <!-- Package Design -->
-  <section class="stage st-package" style="--sh:1438">
+  <section class="stage st-package" id="experience" style="--sh:1438">
     <h2 class="at label fade" style="--x:100;--y:291">Package Design</h2>
     <p class="at caption fade" style="--x:1474;--y:318">반짝이는 패키지, 나만의 빛을 발견하는 순간</p>
     <figure class="at media fade" style="--x:100;--y:400;--w:493;--h:617"><img src="assets/img/package-gift.webp" alt="" width="493" height="617" loading="lazy"></figure>
@@ -237,7 +248,7 @@
   </section>
 
   <!-- Poster Design -->
-  <section class="stage st-poster" style="--sh:1287">
+  <section class="stage st-poster" id="media" style="--sh:1287">
     <h2 class="at label label--center fade" style="--x:0;--y:9;--w:1920">Poster Design</h2>
     <figure class="at media media--bleed fade" style="--x:0;--y:115;--w:1920;--h:1081"><img src="assets/img/poster.webp" alt="사물함에 붙인 에스쁘아 캠페인 포스터 3종" width="1672" height="941" loading="lazy"></figure>
   </section>
@@ -255,9 +266,9 @@
   </section>
 
   <!-- Instagram Story -->
-  <section class="stage st-story" style="--sh:1412">
+  <section class="stage st-story" style="--sh:1297.5">
     <h2 class="at label label--center fade" style="--x:0;--y:50;--w:1920">Instagram Story</h2>
-    <figure class="at story fade" style="--x:100;--y:169;--w:553;--h:1145" aria-label="꽃을 칼로 자르자 글리터가 쏟아지는 스토리">
+    <figure class="at story fade" style="--x:183.45;--y:169;--w:497.70;--h:1030.50" aria-label="꽃을 칼로 자르자 글리터가 쏟아지는 스토리">
       <div class="story__screen" style="left:calc(18.50 * var(--p));top:calc(77.10 * var(--p));width:calc(516.77 * var(--p));height:calc(916.39 * var(--p));border-radius:calc(9.77 * var(--p))">
         <video src="assets/video/story-1.mp4" poster="assets/img/story-1-poster.webp" muted loop playsinline preload="metadata" data-inview data-story="1"></video>
         <span class="story__shade"></span>
@@ -270,7 +281,7 @@
         <span class="story__time" style="left:calc(168.09 * var(--p));top:calc(111.70 * var(--p));font-size:calc(17.37 * var(--p))">3h</span>
       </div>
     </figure>
-    <figure class="at story fade" style="--x:683;--y:169;--w:553;--h:1145" aria-label="꽃잎 메이크업을 한 모델의 옆모습 스토리">
+    <figure class="at story fade" style="--x:711.15;--y:169;--w:497.70;--h:1030.50" aria-label="꽃잎 메이크업을 한 모델의 옆모습 스토리">
       <div class="story__screen" style="left:calc(21.50 * var(--p));top:calc(73.01 * var(--p));width:calc(510.00 * var(--p));height:calc(904.33 * var(--p));border-radius:calc(9.66 * var(--p))">
         <video src="assets/video/story-2.mp4" poster="assets/img/story-2-poster.webp" muted loop playsinline preload="metadata" data-inview data-story="2"></video>
         <span class="story__shade"></span>
@@ -283,7 +294,7 @@
         <span class="story__time" style="left:calc(169.14 * var(--p));top:calc(107.17 * var(--p));font-size:calc(17.14 * var(--p))">3h</span>
       </div>
     </figure>
-    <figure class="at story fade" style="--x:1266;--y:169;--w:553;--h:1145" aria-label="침대 위에서 체리를 먹고 립을 바르는 두 사람의 스토리">
+    <figure class="at story fade" style="--x:1238.85;--y:169;--w:497.70;--h:1030.50" aria-label="침대 위에서 체리를 먹고 립을 바르는 두 사람의 스토리">
       <div class="story__screen" style="left:calc(22.50 * var(--p));top:calc(71.22 * var(--p));width:calc(508.47 * var(--p));height:calc(901.62 * var(--p));border-radius:calc(9.64 * var(--p))">
         <video src="assets/video/story-3.mp4" poster="assets/img/story-3-poster.webp" muted loop playsinline preload="metadata" data-inview data-story="3"></video>
         <span class="story__shade"></span>
@@ -318,6 +329,6 @@
 
 <button class="totop" type="button" aria-label="맨 위로 이동">Top</button>
 
-<script src="js/main.js?v=20261214b" defer></script>
+<script src="js/main.js?v=20261214c" defer></script>
 </body>
 </html>
