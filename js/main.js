@@ -16,13 +16,20 @@
   $$('.fade').forEach((el) => revealIO.observe(el));
 
   /* Videos: play while on screen, pause when off */
+  // play while on screen; if a play request is dropped (video not ready yet), retry once it can play
+  const tryPlay = (v) => { if (v.dataset.visible === '1' && v.paused) v.play().catch(() => {}); };
   const videoIO = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
-      if (isIntersecting) target.play().catch(() => {});
+      target.dataset.visible = isIntersecting ? '1' : '0';
+      if (isIntersecting) tryPlay(target);
       else target.pause();
     });
   }, { threshold: 0.05 });
-  $$('video[data-inview]').forEach((v) => videoIO.observe(v));
+  $$('video[data-inview]').forEach((v) => {
+    v.muted = true;
+    ['loadedmetadata', 'canplay', 'canplaythrough'].forEach((ev) => v.addEventListener(ev, () => tryPlay(v)));
+    videoIO.observe(v);
+  });
 
   /* Hero: plays once and rests on the logo */
   const hero = $('.hero__video');
