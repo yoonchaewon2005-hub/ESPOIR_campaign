@@ -177,14 +177,27 @@
     v.addEventListener('pause', () => cancelAnimationFrame(raf));
   });
 
+  /* Quick, fixed-length scroll (about 0.9s however far) */
+  const glideTo = (y) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, y); return; }
+    const from = window.scrollY, dist = y - from, dur = 900, t0 = performance.now();
+    const ease = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + dist * ease(k));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
   /* Tab bar: hover tints (CSS); a click keeps that tab tinted and scrolls to its section */
   const tabs = $$('.tabbar a');
   tabs.forEach((t) => t.addEventListener('click', (e) => {
     e.preventDefault();
     tabs.forEach((o) => o.classList.toggle('is-active', o === t));
     const target = $(t.getAttribute('href'));
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    glideTo(target.getBoundingClientRect().top + window.scrollY - offset);
   }));
 
   /* Top button: appears after the hero, matches the background under it */
@@ -201,9 +214,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   // the footer has its own "Back to top", so the circle steps aside there
   onScroll();
-  const toTop = () => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-  };
+  const toTop = () => glideTo(0);
   totop.addEventListener('click', toTop);
 })();
